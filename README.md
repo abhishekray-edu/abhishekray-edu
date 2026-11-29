@@ -6,7 +6,7 @@ Building AI agent infrastructure for NOAA's Enterprise Data Toolkit &nbsp;·&nbs
 <a href="https://abhishekray.com.np">abhishekray.com.np</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/abhishekray100">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:abhishekray.edu@gmail.com">Email</a>
 </p>
 
-<p align="center"><sub><b>Side projects:</b> Life OS, AI agents that run my errands behind an approval gate &nbsp;·&nbsp; <a href="https://abhishekray.com.np/enclave/">Enclave</a>, a private LLM in a browser tab &nbsp;·&nbsp; Music Lights, Kasa bulbs synced to the beat of whatever Spotify is playing</sub></p>
+<p align="center"><sub><b>Side projects:</b> Life OS, AI agents that run my errands behind an approval gate &nbsp;·&nbsp; <a href="https://abhishekray.com.np/enclave/">Enclave</a>, a private LLM in a browser tab &nbsp;·&nbsp; Sift, Claude screening new songs against my own rules &nbsp;·&nbsp; Music Lights, Kasa bulbs synced to the beat of whatever Spotify is playing</sub></p>
 
 <p align="center">
 <picture>
