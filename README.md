@@ -15,8 +15,10 @@ EDT is a research platform that shows NOAA how its data products get used. An an
 
 - Built the checker that makes sure every claim in an AI-written report points to a real source and an exact quote, using fixed rules first and then an LLM judge.
 - Made long AI report runs survive server restarts and closed browser tabs by moving them onto Temporal workflows. Streaming also cut the data refresh's peak memory from 810 MiB to 169 MiB.
-- Rebuilt how the web app talks to AI agents in cloud sandboxes, and wrote most of the current code in the Go service that runs those sandboxes. The new design replaced about 14,000 lines of old relay code.
+- Rebuilt how the web app talks to AI agents in cloud sandboxes, and wrote most of the current code in the Go service that runs those sandboxes (ConnectRPC, MongoDB leader election with fencing tokens, safe retries, OpenTelemetry). The new design replaced about 14,000 lines of old relay code.
 - Fixed 23 security findings, from injection to prompt-injection attacks on our agents, each with a regression test.
+- Moved our parallel researcher agents (up to four per report) onto the new agent transport. Built a MongoDB-backed rate limiter so every instance shares one 1 request/second API quota, and hot-reload for agent skills, so a change no longer means rebuilding the sandbox image.
+- Built hybrid semantic search (Atlas Vector Search plus cross-encoder reranking), and put Terraform behind GitHub Actions with keyless OIDC and an approval gate.
 
 ### Projects
 
@@ -31,7 +33,7 @@ Drafts Program Integrity audit procedures for the Mississippi Department of Reha
 
 **Life OS** &nbsp;<sub>private</sub><br>
 My own to-do system, run by Claude and Codex agents that do real work on websites and in code. Nothing irreversible happens without a single-use permit, my approval on my phone and an entry in an append-only ledger.<br>
-<sub>approval gate enforced in code · gws-guard safety hook · learns repeated web tasks</sub>
+<sub>approval gate enforced in code · gws-guard safety hook · one approved pull request per code task · learns repeated web tasks</sub>
 
 **SnakeSplit AI** &nbsp;<sub>private</sub><br>
 Snap a receipt and it splits the bill. It reads every line item, guesses who shared what from your group's past splits and keeps a ledger of who owes whom. I built it alone and rebuilt it four times in two months.<br>
