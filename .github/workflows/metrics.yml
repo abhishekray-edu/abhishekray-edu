@@ -1,0 +1,91 @@
+# Regenerates the profile stat cards and contribution graph as static SVGs
+# under profile/, then commits them back to main. The README serves those
+# files from this repo, so nothing depends on a shared hosted service staying up.
+#
+# Data source: the built-in GITHUB_TOKEN only (no personal access token).
+# - Streak card and snake graph read the public contribution calendar, which
+#   includes private-repo contributions when "Include private contributions on
+#   my profile" is enabled in GitHub settings.
+# - The stats card (commits, PRs, merged PRs) can only see public repos with
+#   this token, so it is titled "Public repo activity".
+#
+# Every third-party action is pinned to a full commit SHA. Update the SHA and
+# the version comment together.
+
+name: Profile metrics
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # daily, 06:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: profile-metrics
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # commit the regenerated SVGs; nothing else
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Stats card (light)
+        uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21 # v2.1.0
+        with:
+          card: stats
+          core_version: 2.3.1
+          fail_on_error: "true"
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide=stars,issues&show=prs_merged&card_width=400&hide_border=true&disable_animations=true&custom_title=Public+repo+activity&theme=light_github
+          path: profile/stats-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Stats card (dark)
+        uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21 # v2.1.0
+        with:
+          card: stats
+          core_version: 2.3.1
+          fail_on_error: "true"
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide=stars,issues&show=prs_merged&card_width=400&hide_border=true&disable_animations=true&custom_title=Public+repo+activity&theme=dark_github
+          path: profile/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Streak card (light)
+        uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1.8.2
+        with:
+          options: user=${{ github.repository_owner }}&card_width=400&card_height=170&hide_border=true&disable_animations=true&background=FFFFFF&stroke=D1D9E0&ring=0969DA&fire=0969DA&currStreakNum=1F2328&sideNums=1F2328&currStreakLabel=0969DA&sideLabels=59636E&dates=59636E
+          path: profile/streak-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Streak card (dark)
+        uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1.8.2
+        with:
+          options: user=${{ github.repository_owner }}&card_width=400&card_height=170&hide_border=true&disable_animations=true&background=0D1117&stroke=3D444D&ring=4493F8&fire=4493F8&currStreakNum=F0F6FC&sideNums=F0F6FC&currStreakLabel=4493F8&sideLabels=9198A1&dates=9198A1
+          path: profile/streak-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Contribution graph (snake)
+        uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          outputs: |
+            profile/snake-light.svg?palette=github-light
+            profile/snake-dark.svg?palette=github-dark
+
+      - name: Commit changed SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git commit -m "Update profile metrics"
+          git push
