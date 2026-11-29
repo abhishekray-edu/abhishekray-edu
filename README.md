@@ -20,7 +20,7 @@ Building AI agent infrastructure for NOAA's Enterprise Data Toolkit &nbsp;·&nbs
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/activity-dark.svg">
-  <img src="profile/activity-light.svg" width="400" alt="Contributions this year including private repositories: total, active days, busiest day and most active weekday">
+  <img src="profile/activity-light.svg" width="400" alt="Contributions this year including private repositories: total, active days and most active weekday">
 </picture>
 </p>
 

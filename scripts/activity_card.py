@@ -73,18 +73,13 @@ def compute(calendar):
     if not days:
         raise RuntimeError("contribution calendar is empty")
     active = sum(1 for d in days if d["contributionCount"] > 0)
-    # Busiest day: highest count; on a tie, the most recent day.
-    busiest = max(days, key=lambda d: (d["contributionCount"], d["date"]))
     by_weekday = defaultdict(int)
     for d in days:
         by_weekday[d["weekday"]] += d["contributionCount"]
     top_weekday = max(sorted(by_weekday), key=lambda k: by_weekday[k])
-    busiest_date = date.fromisoformat(busiest["date"])
     return {
         "Contributions": f"{calendar['totalContributions']:,}",
         "Active days": f"{active:,} of {len(days):,}",
-        "Busiest day": (f"{busiest['contributionCount']:,} on "
-                        f"{MONTHS[busiest_date.month - 1]} {busiest_date.day}"),
         "Most active day": WEEKDAYS[top_weekday],
     }
 
@@ -101,7 +96,7 @@ def render(rows, theme):
         f'<line x1="25" y1="51.5" x2="375" y2="51.5" stroke="{c["rule"]}" '
         'stroke-width="1"/>',
     ]
-    y = 78
+    y = 86
     for label, value in rows.items():
         parts.append(
             f'<text x="25" y="{y}" fill="{c["muted"]}" font-family="{FONT}" '
@@ -110,7 +105,7 @@ def render(rows, theme):
             f'<text x="375" y="{y}" text-anchor="end" fill="{c["text"]}" '
             f'font-family="{FONT}" font-size="14" font-weight="700">'
             f'{escape(value)}</text>')
-        y += 26
+        y += 30
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 

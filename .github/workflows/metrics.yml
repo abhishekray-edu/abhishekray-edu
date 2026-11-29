@@ -8,7 +8,7 @@
 #   my profile" is enabled in GitHub settings.
 # - The "This year on GitHub" card (scripts/activity_card.py) also reads the
 #   contribution calendar over GraphQL: total contributions, active days,
-#   busiest day and most active weekday for the last ~12 months, with
+#   and most active weekday for the last ~12 months, with
 #   private-repo contributions included as counts.
 #
 # Every third-party action is pinned to a full commit SHA. Update the SHA and
