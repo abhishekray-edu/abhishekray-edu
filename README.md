@@ -1,4 +1,4 @@
-Software engineer at the Institute for Advanced Analytics and Society. I make AI agents work in production.
+Software engineer at the Institute for Advanced Analytics and Society. I build the systems that put AI agents to work.
 
 **Now:** I work on the Enterprise Data Toolkit (EDT) for NOAA, a research platform that shows NOAA how its data products are used. An LLM agent works inside an isolated cloud sandbox, searches a 68,000-document NOAA corpus and live data tools, and writes a cited report that the platform checks before it is published. I'm the top committer on the main branch and wrote most of the current code in the Go service that runs the sandboxes. The repo is private.
 
