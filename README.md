@@ -26,18 +26,18 @@ Building AI agent infrastructure for NOAA's Enterprise Data Toolkit<br>
 
 <p align="center">
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/snake-dark.svg">
+  <img src="profile/snake-light.svg" width="100%" alt="Contribution graph for the last year, with a snake eating the busiest days">
+</picture>
+</p>
+
+<p align="center">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/streak-dark.svg">
   <img src="profile/streak-light.svg" width="49%" alt="Contribution streak and total contributions, including private repositories">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/activity-dark.svg">
   <img src="profile/activity-light.svg" width="49%" alt="Contributions this year including private repositories: total, active days and most active weekday">
-</picture>
-</p>
-
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/snake-dark.svg">
-  <img src="profile/snake-light.svg" width="100%" alt="Contribution graph for the last year, with a snake eating the busiest days">
 </picture>
 </p>
