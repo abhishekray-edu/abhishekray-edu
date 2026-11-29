@@ -19,8 +19,8 @@ Building AI agent infrastructure for NOAA's Enterprise Data Toolkit &nbsp;·&nbs
   <img src="profile/streak-light.svg" width="400" alt="Contribution streak and total contributions, including private repositories">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/stats-dark.svg">
-  <img src="profile/stats-light.svg" width="400" alt="Public repository activity: commits, pull requests and merged pull requests">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/activity-dark.svg">
+  <img src="profile/activity-light.svg" width="400" alt="Contributions this year including private repositories: total, active days, busiest day and most active weekday">
 </picture>
 </p>
 

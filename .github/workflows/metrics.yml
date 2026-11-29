@@ -6,8 +6,10 @@
 # - Streak card and snake graph read the public contribution calendar, which
 #   includes private-repo contributions when "Include private contributions on
 #   my profile" is enabled in GitHub settings.
-# - The stats card (commits, PRs, merged PRs) can only see public repos with
-#   this token, so it is titled "Public repo activity".
+# - The "This year on GitHub" card (scripts/activity_card.py) also reads the
+#   contribution calendar over GraphQL: total contributions, active days,
+#   busiest day and most active weekday for the last ~12 months, with
+#   private-repo contributions included as counts.
 #
 # Every third-party action is pinned to a full commit SHA. Update the SHA and
 # the version comment together.
@@ -35,25 +37,16 @@ jobs:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Stats card (light)
-        uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21 # v2.1.0
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          card: stats
-          core_version: 2.3.1
-          fail_on_error: "true"
-          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide=stars,issues&show=prs_merged&card_width=400&hide_border=true&disable_animations=true&custom_title=Public+repo+activity&theme=light_github
-          path: profile/stats-light.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          python-version: "3.12"
 
-      - name: Stats card (dark)
-        uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21 # v2.1.0
-        with:
-          card: stats
-          core_version: 2.3.1
-          fail_on_error: "true"
-          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide=stars,issues&show=prs_merged&card_width=400&hide_border=true&disable_animations=true&custom_title=Public+repo+activity&theme=dark_github
-          path: profile/stats-dark.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Activity card ("This year on GitHub")
+        run: python scripts/activity_card.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_LOGIN: ${{ github.repository_owner }}
 
       - name: Streak card (light)
         uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1.8.2
@@ -82,7 +75,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
+          git rm --quiet --ignore-unmatch profile/stats-*.svg
+          git add profile/*.svg profile/activity-*.svg
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0
