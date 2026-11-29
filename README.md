@@ -16,10 +16,10 @@ Building AI agent infrastructure for NOAA's Enterprise Data Toolkit<br>
 <table>
 <thead><tr><th colspan="2">Side projects</th></tr></thead>
 <tbody>
-<tr><td><b>Life OS</b></td><td>AI agents that run my errands behind an approval gate</td></tr>
-<tr><td><b>Enclave</b></td><td>A private LLM in a browser tab</td></tr>
-<tr><td><b>Sift</b></td><td>Claude filters new songs by my rules and builds my Spotify playlists</td></tr>
-<tr><td><b>Music Lights</b></td><td>Kasa bulbs synced to the beat of whatever Spotify is playing</td></tr>
+<tr><td><b>Life OS</b></td><td>Claude and Codex agents work through my to-do list across email, calendar and GitHub. Anything irreversible needs a single-use permit and my approval on my phone, and repeated web tasks get learned into replays that run with no model at all.</td></tr>
+<tr><td><b>Enclave</b></td><td>Llama, Qwen, Gemma and Phi running on your own GPU through WebGPU, with on-device RAG for long pages and voice in and out. No server, no account, and nothing leaves your machine. Live on the Chrome Web Store.</td></tr>
+<tr><td><b>Sift</b></td><td>Claude reads the lyrics of every new release, judges each song against rules I wrote, and syncs the keepers to my Spotify playlists. A hand-labeled test set keeps the judge honest.</td></tr>
+<tr><td><b>Music Lights</b></td><td>Two Kasa bulbs follow whatever Spotify is playing: live audio analysis finds the beat, and a profile for each song sets the colors.</td></tr>
 </tbody>
 </table>
 </div>
