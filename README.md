@@ -2,11 +2,17 @@
 
 <p align="center">
 Software engineer at the Institute for Advanced Analytics and Society<br>
-Building AI agent infrastructure for NOAA's Enterprise Data Toolkit &nbsp;·&nbsp; <a href="https://chromewebstore.google.com/detail/efhckfeohnnbgpfkbooemfpnfjpeojlo">Enclave</a> on the Chrome Web Store<br>
+Building AI agent infrastructure for NOAA's Enterprise Data Toolkit<br>
 <a href="https://abhishekray.com.np">abhishekray.com.np</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/abhishekray100">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:abhishekray.edu@gmail.com">Email</a>
 </p>
 
-<p align="center"><sub><b>Side projects:</b> Life OS, AI agents that run my errands behind an approval gate &nbsp;·&nbsp; <a href="https://abhishekray.com.np/enclave/">Enclave</a>, a private LLM in a browser tab &nbsp;·&nbsp; Sift, Claude screening new songs against my own rules &nbsp;·&nbsp; Music Lights, Kasa bulbs synced to the beat of whatever Spotify is playing</sub></p>
+<p align="center"><sub>
+<b>Side projects</b><br>
+<b>Life OS</b> &nbsp;·&nbsp; AI agents that run my errands behind an approval gate<br>
+<b><a href="https://abhishekray.com.np/enclave/">Enclave</a></b> &nbsp;·&nbsp; a private LLM in a browser tab<br>
+<b>Sift</b> &nbsp;·&nbsp; Claude filters new songs by my rules and builds my Spotify playlists<br>
+<b>Music Lights</b> &nbsp;·&nbsp; Kasa bulbs synced to the beat of whatever Spotify is playing
+</sub></p>
 
 <p align="center">
 <picture>
